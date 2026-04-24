@@ -1,0 +1,20 @@
+const contenedor = document.querySelector(".contenedor");
+const next = document.querySelector(".next");
+const prev = document.querySelector(".prev");
+
+let index = 0;
+
+next.addEventListener("click", () => {
+    index++;
+    moverCarrusel();
+});
+
+prev.addEventListener("click", () => {
+    index--;
+    moverCarrusel();
+});
+
+function moverCarrusel() {
+    const ancho = document.querySelector(".contenedor img").clientWidth + 20;
+    contenedor.style.transform = `translateX(-${index * ancho}px)`;
+}
